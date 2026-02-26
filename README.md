@@ -1,5 +1,5 @@
 Game - Módulo 1
-🚀 Sobre o Projeto
+🚀 Sobre o Projeto:
 Este é um projeto desenvolvido na Unity para lançamento Comercial.
 O foco principal deste repositório é Avanço na Criação de jogo e lucro.
 
