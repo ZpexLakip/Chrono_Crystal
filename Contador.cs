@@ -12,10 +12,13 @@ public class Contador : MonoBehaviour
 
     {
         contador += Time.deltaTime;
-        playerUI.AtualizarContador(contador);
-        
-         
-        
+        playerUI.AtualizarContador(contador);   
+    }
+    public void SalvarResultado()
+    {
+        GerenciarRecorde.SalvarTempodePartida(contador);//Métodos Estáticos são utilizados quando não depedem de uma instância da classe para serem chamados, ou seja, compartilhados em todas aplicação.
     }
 }
+
+
 
