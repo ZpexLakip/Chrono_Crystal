@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 public class ColetarDiamantes : MonoBehaviour
 {
-    [SerializeField] private int DiamantesColetados;
+    [SerializeField] private int diamantesColetados;
     [SerializeField] private PlayerUI playerUI;
     [SerializeField] UnityEvent onFimdeJogo;
 
@@ -11,15 +11,23 @@ public class ColetarDiamantes : MonoBehaviour
     {
         if (hit.gameObject.tag == "Diamante")
         {
-            DiamantesColetados++;
-            playerUI.AtualizarDiamantesColetados(DiamantesColetados, 5); 
-            Destroy(hit.gameObject);
+            Item diamante = hit.gameObject.GetComponent<Item>();
+            if(diamante.ItemColetado == false)
+            {
+                diamante.ItemColetado = true;
 
-        }
-        if (DiamantesColetados >= 5)
-        {
-            onFimdeJogo.Invoke();
+                diamantesColetados++;
+                playerUI.AtualizarDiamantesColetados(diamantesColetados, 5);
+                Destroy(hit.gameObject);
+
+            }
+            if (diamantesColetados >= 5)
+            {
+                onFimdeJogo.Invoke();
+                
+            }
         }
     }
 
 }
+
