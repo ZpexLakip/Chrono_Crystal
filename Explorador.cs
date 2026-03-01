@@ -14,7 +14,8 @@ public class Explorador : MonoBehaviour
     [SerializeField] private float gravidade = -9.81f;
 
     private float velocidadeVertical;
-
+    [SerializeField] private AudioSource passosAudioSource;
+    [SerializeField] private AudioClip[] passosAudioClip;
     void Start()
     {
         characterController = GetComponent<CharacterController>();
@@ -29,11 +30,11 @@ public class Explorador : MonoBehaviour
     void LateUpdate()
     {
       
-        bool chaoFirme = characterController.isGrounded; //Detecta o terreno firmemente sob os pés do personagem
+        bool chaoFirme = characterController.isGrounded; //Detecta o terreno firmemente sob os pÃ©s do personagem
 
         if (!chaoFirme)
         {
-            //Realoca o raio para detectar o chão
+            //Realoca o raio para detectar o chÃ£o
             chaoFirme = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 0.3f);
         }
 
@@ -43,7 +44,7 @@ public class Explorador : MonoBehaviour
             velocidadeVertical = -5f;
         }
 
-        //MOVIMENTAÇÃO 
+        //MOVIMENTAÃ‡ÃƒO 
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
         Vector3 direcaoEntrada = new Vector3(horizontal, 0f, vertical).normalized;
@@ -52,7 +53,7 @@ public class Explorador : MonoBehaviour
         {
             //Onde olhar 
             float anguloAlvo = Mathf.Atan2(direcaoEntrada.x, direcaoEntrada.z) * Mathf.Rad2Deg + cameraTransform.eulerAngles.y;
-            //Rotação suave
+            //RotaÃ§Ã£o suave
             float anguloSuave = Mathf.LerpAngle(transform.eulerAngles.y, anguloAlvo, Time.deltaTime * 5f);
             Quaternion rotacaoAlvo = Quaternion.Euler(0f, anguloSuave, 0f);
     
@@ -78,5 +79,13 @@ public class Explorador : MonoBehaviour
         //ATUALIZA O ANIMATOR
         animator.SetBool("Andar", direcaoEntrada.magnitude >= 0.1f);
         animator.SetBool("NoChao", chaoFirme);
+    }
+
+    private void OnPassos()
+    {
+        int index = Random.Range(0, passosAudioClip.Length); //Vai sortear um Ã¡udio no Array, nesse caso, 0 - 9
+        passosAudioSource.PlayOneShot(passosAudioClip[index]);
+
+        
     }
 }
